@@ -156,9 +156,11 @@ class CupStackingEnvCfg(SingleArmFrankaTaskEnvCfg):
                 # Resample when the cups land closer than 11 cm (they would overlap).
                 randomize_objects_apart(
                     pose_ranges={
+                        # Round 2 only: sample the blue cup in the far corner that round 1 left thin
+                        # (x 8.80-8.90, y 6.48-6.58 m). Offsets from init_state (8.90, 6.48).
                         "blue_cup": {
-                            "x": (-0.1, 0.1),
-                            "y": (-0.1, 0.1),
+                            "x": (-0.1, 0.0),
+                            "y": (0.0, 0.1),
                             "z": (0.0, 0.0),
                         },
                         "pink_cup": {
